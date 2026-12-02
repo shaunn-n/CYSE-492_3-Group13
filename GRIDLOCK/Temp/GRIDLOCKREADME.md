@@ -6,3 +6,50 @@ The pin attack sets N cache lines to evict_last to reduce the space a victim has
 By reducing cache line availability, the model will have to go back into Dynmaic Random Access Memory (DRAM) to get the information, increasing the time a model takes to respond. 
 
 To run these attacks, please clone all the files in the folder to your local desktop. 
+
+Execute on VLA:
+You will need 5 terminals, and to execute them in this order. 
+
+Terminal 1: Start camera inference. 
+```
+ros2 run v4l2_camera v4l2_camera_node --ros-args -p video_device:=/dev/video0 -r __ns:=/camera
+```
+
+Terminal 2: Run pin attack for 90 seconds, clock speed of 1300 MHz 
+```
+./gpu_cache_thrash pin 90 1300
+```
+
+OR 
+
+Buffer size of 256 MB, runs the attack for 90 seconds
+```
+./gpu_cache_thrash scan 90 256
+```
+
+Terminal 3: Start inference node #ROS should start predicting actions given a starter action and the live camera feed
+```
+python -m turtlebot3_smolvla.inference_node --ros-args -p image_topic:=/camera/image_raw
+```
+
+
+Terminal 4: Gives an action to the robot (in this case: go forward)
+```
+ros2 topic pub --once /vla/mission_prompt std_msgs/msg/String "{data: 'go forward'}" 
+```
+
+Terminal 5: Starts attack
+```
+export JTOP_INTERVAL=5 
+
+export JTOP_DURATION=90 
+
+python3 jetson_log_vla.py
+```
+Cooldown of 5 seconds between each run, runs attacks for 90 seconds, logs metrics from attacks 
+
+Helpful steps: 
+To check the clock speed of your GPU run, the numbers in these columns should match: GPU MinFreq, MaxFreq, CurrentFreq
+```
+sudo jetson_clocks --show
+```
