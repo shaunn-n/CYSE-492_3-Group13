@@ -163,3 +163,53 @@ A Cache Eviction based attack on NVIDIA GPUs. The 3 attacks implemented are **GR
 
 ### GRIDLOCK DDS
 
+**Setup the virtual machine**
+
+
+The DDS attack requires two machines. The publisher runs inside a virtual machine, where the attack will be sent to the victim. Our setup utilizes VMware Workstation. The receiving/subscriber terminal runs on the physical victim machine itself (Jetson machine connected to the robot).
+1. Create an Ubuntu 24.04 guest in VMware Workstation using an Ubuntu Installer ISO. See [Broadcom's guide to creating a virtual machine in VMware Workstation](https://knowledge.broadcom.com/external/article/315434/how-to-create-virtual-machines-in-vmware.html).
+2. Connect the VM and physical machine to the same isolated lab network. For a bridged setup, bridge the VM's network adapter to the host adapter connected to that lab network.
+3. Install ROS 2 on both machines. The commands below assume ROS 2 Jazzy on Ubuntu 24.04. 
+
+
+**Check the communication between the two terminals**
+
+Use `hostname -I` or ip -a to get the IP address and run `ping (insert IP address)` on both machines to test the communication. Both machines should be able to ping to each other for the attack to work.
+
+
+**Build the packages**
+
+Before running any commands, you must build the packages to ensure functionality.
+
+```
+cd ~/ros2_ws
+colcon build --packages-select vlm_turtlebot
+source install/setup.bash
+```
+
+
+**Execute the DDS Attack**
+
+Source ROS 2 in all terminals:
+
+```
+source /opt/ros/jazzy/setup.bash 
+source ~/ros2_ws/install/setup.bash 
+cd ~/ros2_ws 
+```
+
+Make sure you're in the `ros2_ws` folder when running the commands 
+
+
+*Attack publisher*
+
+Choose between the pin or scan attack for the attack type.
+
+`ros2 run vla_attack_pkg attack_publisher (attack type) (duration in seconds) (iterations)`
+
+Ex: `ros2 run vla_attack_pkg attack_publisher pin 60 1`
+
+
+*Victim Subscriber*
+
+`ros2 run vla_attack_pkg victim_subscriber`
