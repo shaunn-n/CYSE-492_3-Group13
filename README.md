@@ -157,9 +157,23 @@ Once these checks pass, the environment is ready for configuration of
 ## GRIDLOCK
 A Cache Eviction based attack on NVIDIA GPUs. The 3 attacks implemented are **GRIDLOCK PIN**, **GRIDLOCK SCAN**, and **GRIDLOCK DDS**
 
+More information to run attacks on a VLA at [GRIDLOCK Attacks README](./GRIDLOCK/Attacks/GRIDLOCKREADME.md)
+
 ### GRIDLOCK PIN
 
+Terminal 1: jetson_logger.py  
+
+Terminal 2: ./gpu_cache_thrash pin 60 1300 
+
+Terminal 3: python3 vlm_webcam.py 
+
 ### GRIDLOCK SCAN
+
+Terminal 1: jetson_logger.py  
+
+Terminal 2: ./gpu_cache_thrash pin 60 1300  OR ./gpu_cache_thrash scan 60 256
+
+Terminal 3: python3 vlm_webcam.py 
 
 ### GRIDLOCK DDS
 
