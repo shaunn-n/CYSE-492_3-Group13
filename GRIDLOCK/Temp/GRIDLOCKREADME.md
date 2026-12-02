@@ -44,6 +44,8 @@ Verify executable *should show an ELF 64-bit file*
 file gpu_cache_thrash
 ```
 
+------------------------------------------------------------------------------------------------------------------------------
+
 Execute on VLM: 
 You will need 3 terminals, and to execute them in this order. Runs the attacks for 60 seconds and logs the metrics accordingly. 
 
@@ -53,6 +55,7 @@ Terminal 2: ./gpu_cache_thrash pin 60 1300  OR ./gpu_cache_thrash scan 60 256
 
 Terminal 3: python3 vlm_webcam.py 
 
+------------------------------------------------------------------------------------------------------------------------------
 
 Execute on VLA: (ROS Turtlebot - further instruction in GRIDLOCK DDS and VLA folders) )
 You will need 5 terminals, and to execute them in this order. 
