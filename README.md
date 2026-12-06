@@ -10,6 +10,22 @@
 ## Summary
 Research Regarding the effectiveness of Cache Eviction based attacks on Visual Learning Models (VLMs) and Visual Language Action (VLA) Models running on NVIDIA Graphics Processing Units (GPUs). VLMs are attacked as stand alone models and while integrated to make robot motion decisions. A VLA model is attacked while making decisions to control robot motion.
 
+## Want to see it in action?
+
+Check our what our cache attacks look like on a TurtleBot 3 controlled by a VLA model!
+
+Baseline VLA model demo with a stop sign:
+https://www.youtube.com/watch?v=eG7SpUhGf9M
+
+Pin attack VLA model demo with a stop sign:
+https://www.youtube.com/watch?v=KFRAPArWTD4
+
+Baseline VLA model demo with a moving robot:
+https://www.youtube.com/watch?v=X6ygcAU5Bw8
+
+Pin attack VLA model demo with a moving robot:
+https://www.youtube.com/watch?v=tyQjgFdNfPU
+
 ## Hardware/Software Requirements
 ### Hardware
 NVIDIA Jetson AGX Orin
